@@ -4,8 +4,8 @@ Before the engine is created, it needs a foundation to stand on. This includes b
 (B0ney) TODO for me: Refine notes, I'm currently regurgitating my personal notes.
 
 ## Units
-* **Sample**
-* **Frame**: TODO
+* **Sample**: Usually stored as a ``f32`` and must lie between ``1.0`` and ``-1.0``. All values beyond this range must be "clamped". 
+* **Frame**: A group of ``N`` samples, where ``N`` is the number of channels. For example, for stereo audio (2 channels), a frame would look like this: ``(f32, f32)`` or this ``[f32, f32]``. 
 
 In Rust, we could define a sample frame as a tuple rather than an array:
 ```rust
@@ -24,7 +24,7 @@ However by using tuples, we are under the assumption that we're doing audio work
 
 **Question**: Do we ever need to worry about the audio engine handling more than 2 channels? We can of course separate the internal processing frames from the output frames.
 
-* **Chunk**
+* **Chunk**: A list of frames.
 
 
 ## Structs
