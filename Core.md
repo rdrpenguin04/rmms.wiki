@@ -66,3 +66,47 @@ Though this is too complicated.
 4) Force the frames to be ``(f32, f32)``. When a sample buffer is created, it will duplicate mono audio, or mix channels if there are over 2.
 
 5) Force the frames to be ``(f32, f32)``, but ignore channels beyond 2, and clone the sample if it's mono. This is done when the audio data is streamed, not when the sample buffer is created.
+
+### Sample Cache
+TODO: explain how this works...
+
+```rust
+use std::collections::HashMap;
+use std::sync::{Arc, Weak};
+use parking_lot::RwLock; // external crate btw
+
+
+#[derive(Default)]
+pub struct SampleCache {
+    cache: RwLock<HashMap<String, Weak<SampleBuffer>>>,
+}
+
+impl SampleCache {
+    pub fn get(&self, id: &String) -> Option<Arc<SampleBuffer>> {
+        self.cache.read().get(id)?.upgrade()
+    }
+
+    #[must_use = "Cache will be immediately invalidated as this is the only owning reference."]
+    pub fn add<K, V>(&self, id: K, sample: V) -> Arc<SampleBuffer> 
+    where
+	K: Into<String>,
+	V: Into<Arc<SampleBuffer>> 
+    {
+        let sample = sample.into();
+
+        self.cache
+            .write()
+            .insert(id.into(), Arc::downgrade(&sample));
+
+        sample
+    }
+}
+```
+I'm not sure if this is optimal, or if it even serves our purpose.
+
+
+## Traits 
+
+### AudioOutputDevice
+
+### AudioInputDevice
