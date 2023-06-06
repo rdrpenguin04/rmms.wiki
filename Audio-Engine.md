@@ -1,1 +1,3 @@
 Nothing here yet... Just dust and echos...
+
+Check out [[core]]
