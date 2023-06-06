@@ -53,7 +53,7 @@ A note has:
 List of notes. Could be a hashset.
 
 ### Sample Buffer
-A Sample buffer can be a ``Vec<Vec<f32>>`` (A vector containing a vector of 32 bit floats). Where the inner-most Vec represents a channel of audio.
+A sample buffer can be a ``Vec<Vec<f32>>`` (A vector containing a vector of 32 bit floats). Where the inner-most ``Vec`` represents a channel.
 
 ```rust
 struct SampleBuffer {
