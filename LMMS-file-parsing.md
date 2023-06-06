@@ -1,3 +1,3 @@
-* mmp(z)
-* xpt(z)
-* lmmsrc.xml
+# mmp
+# xpt
+# lmmsrc
