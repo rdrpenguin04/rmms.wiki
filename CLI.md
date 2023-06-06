@@ -20,3 +20,18 @@ idea:
   --channels=2 \
   --sdout | someprogram
 ```
+
+Idea: If we need extra data, we could contain the raw audio in packets:
+```json
+{
+  "track": null,
+  "chunk": ["base64 data"],
+  "errors": null,
+  "ticks": 2345,
+  "progress": 14.88,
+}
+```
+
+## Converting Project Files
+
+## Dumping samples from Project files
