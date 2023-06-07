@@ -122,6 +122,15 @@ impl SampleCache {
 ```
 I'm not sure if this is optimal, or if it even serves our purpose.
 
+The cache is a ``HashMap`` that stores ``Weak`` references to the sample buffer.
+A weak reference is used so that the sample buffer can be deallocated when there are no more references to it.
+This is acts as a basic form of cache invalidation.
+
+The ``HashMap`` is wrapped in a ``RwLock`` to allow multiple reads and exclusive writes across threads.
+While it may seem that reading from the cache will provide immutable access to the buffer, Rust's ``Arc`` smart pointer does allow mutation with the [``make_mut``](https://doc.rust-lang.org/std/sync/struct.Arc.html#method.make_mut) method, but with a few caveats:
+* If there are **no** other strong references, the inner data can be mutated directly.
+* If there are more than one strong references, the inner data is cloned (Clone on Write)
+
 
 ### MidiInput
 todo
