@@ -100,7 +100,7 @@ pub struct SampleCache {
 }
 
 impl SampleCache {
-    pub fn get(&self, id: &String) -> Option<Arc<SampleBuffer>> {
+    pub fn get(&self, id: &str) -> Option<Arc<SampleBuffer>> {
         self.cache.read().get(id)?.upgrade()
     }
 
