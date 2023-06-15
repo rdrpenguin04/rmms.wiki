@@ -66,6 +66,7 @@ For every PlayHandle stored in the engine, it will be asked to produce a frame(s
 
 If a PlayHandle returns ``None``, the engine will delete it. Deleting PlayHandles are fairly efficient because the *order* in which they appear does not matter, so [``swap_remove``](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.swap_remove) can be used (it's **O(1)**).
 
+TODO: discuss the playhandle "fill" method and how it could be used as an alternative to the "next" method.
 
 ### Examples
 #### Metronome PlayHandle
