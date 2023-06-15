@@ -29,7 +29,7 @@ For optimal performance, it's important to set the buffer size as small as it ca
 # Components
 
 ## PlayHandle
-(B0ney) Note: This is subject to change as I don't really know if this approach has any glaring flaws.
+(B0ney) Note: This is subject to change as I don't really know if this approach has any glaring flaws. Also, the concept of "PlayHandles" was adopted from LMMS, but it's not a complete carbon copy (nor should it aim to be for the sake of it).
 
 PlayHandles are a fundamental building block to RMMS' audio engine. Understanding how they work should give you an upper edge when interfacing with it.
 
