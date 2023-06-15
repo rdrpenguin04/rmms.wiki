@@ -29,6 +29,61 @@ For optimal performance, it's important to set the buffer size as small as it ca
 # Components
 
 ## PlayHandle
+Note: This is subject to change 
+
+PlayHandles are a fundamental building block to RMMS' audio engine. Understanding how they work should give you an upper edge when interfacing with it.
+
+You can think of PlayHandles as signal generators. The engine simply needs to request for frames and it *could* give out frames. The engine can also ask PlayHandles to "reset" its internal state (e.g. starting from the beginning), or even jump to a position in time (e.g. jumping to the last 30 seconds of your track).
+
+A PlayHandle is currently defined in this manner:
+
+```rust
+pub trait PlayHandle: Send + Sync {
+    fn next(&mut self) -> Option<[f32; 2]>;
+    fn reset(&mut self);
+    fn jump(&mut self, frame: usize);
+
+    /* More on this later */
+    fn fill(&mut self, buffer: &mut [[f32; 2]]) -> Option<usize> {
+        // TODO
+    } 
+}
+```
+
+Those who've programmed in Rust may notice something familiar about this trait: it's  awfully similar to Rust's iterator trait; and you'd be right! PlayHandles are technically iterators, but with extra methods attached to them.
+
+### How the engine uses them
+PlayHandles are sent to the audio engine by storing them in an event enum:
+```rust
+pub enum Event {
+    /* ... */
+    PushPlayHandle(Box<dyn PlayHandle>),
+}
+```
+When the engine receives a ``PushPlayHandle`` event, it will take the inner value and add it to its list of PlayHandles.
+
+For every PlayHandle stored in the engine, it will ask all of them to produce a frame(s), these then get mixed (added together).
+
+If a PlayHandle returns ``None``, the engine will delete it. Deleting PlayHandles are fairly efficient because the *order* in which they appear does not matter, so ``swap_remove`` can be used (**O(1)**).
+
+
+### Examples
+#### Metronome PlayHandle
+tick tock tock tock
+
+tick tock tock tock
+
+tick tock tock tock
+
+...
+
+#### Sample PlayHandle
+#### File Stream PlayHandle
+#### Note PlayHandle
+
+### Advanced uses
+TODO
+* Building Filters, effects and channels
 
 
 # Architecture
