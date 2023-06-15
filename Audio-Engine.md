@@ -29,7 +29,7 @@ For optimal performance, it's important to set the buffer size as small as it ca
 # Components
 
 ## PlayHandle
-Note: This is subject to change 
+(B0ney) Note: This is subject to change as I don't really know if this approach has any glaring flaws.
 
 PlayHandles are a fundamental building block to RMMS' audio engine. Understanding how they work should give you an upper edge when interfacing with it.
 
@@ -52,7 +52,7 @@ pub trait PlayHandle: Send + Sync {
 
 Those who've programmed in Rust may notice something familiar about this trait: it's  awfully similar to Rust's iterator trait; and you'd be right! PlayHandles are technically iterators, but with extra methods attached to them.
 
-### How the engine uses them
+### How the Engine Uses Them
 PlayHandles are sent to the audio engine by storing them in an event enum:
 ```rust
 pub enum Event {
