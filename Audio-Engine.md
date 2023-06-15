@@ -89,5 +89,9 @@ Also have a look at [[core#note]]
 TODO
 * Chaining PlayHandles, Building Filters, effects and Channels
 
+## Resampler
+The audio engine's internal sample rate can differ from the output device's.
 
 # Architecture
+
+#
