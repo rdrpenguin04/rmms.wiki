@@ -84,7 +84,7 @@ use case:
 Previewing samples should be near instant. For that reason, it would be a good idea to stream it rather than loading everything to memory.
 
 #### Note PlayHandle
-
+Also have a look at [[core#note]] 
 ### Advanced uses
 TODO
 * Chaining PlayHandles, Building Filters, effects and Channels
