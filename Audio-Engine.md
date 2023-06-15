@@ -93,6 +93,24 @@ TODO
 ## Resampler
 The audio engine's internal sample rate can differ from the output device's.
 
+## Automation System
+Shared mutable state is hard in Rust.
+
+Idea: explore using a graph data structure
+
+```rust
+struct Graph {
+  vertices: Vec<Node>,
+}
+
+struct Node {
+  edges: Vec<usize>,
+  /* additional data e.g Arc<AtomicUsize>*/
+}
+```
+
+
+
 # Architecture
 
 #
