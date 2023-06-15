@@ -62,9 +62,9 @@ pub enum Event {
 ```
 When the engine receives a ``PushPlayHandle`` event, it will take the inner value and add it to its list of PlayHandles.
 
-For every PlayHandle stored in the engine, it will ask all of them to produce a frame(s), these then get mixed (added together).
+For every PlayHandle stored in the engine, it will be asked to produce a frame(s), these then get mixed (added together) by the engine.
 
-If a PlayHandle returns ``None``, the engine will delete it. Deleting PlayHandles are fairly efficient because the *order* in which they appear does not matter, so ``swap_remove`` can be used (**O(1)**).
+If a PlayHandle returns ``None``, the engine will delete it. Deleting PlayHandles are fairly efficient because the *order* in which they appear does not matter, so [``swap_remove``](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.swap_remove) can be used (it's **O(1)**).
 
 
 ### Examples
@@ -79,11 +79,15 @@ tick tock tock tock
 
 #### Sample PlayHandle
 #### File Stream PlayHandle
+use case:
+
+Previewing samples should be near instant. For that reason, it would be a good idea to stream it rather than loading everything to memory.
+
 #### Note PlayHandle
 
 ### Advanced uses
 TODO
-* Building Filters, effects and channels
+* Chaining PlayHandles, Building Filters, effects and Channels
 
 
 # Architecture
