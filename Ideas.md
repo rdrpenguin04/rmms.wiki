@@ -15,5 +15,4 @@ When a note is pressed, three signals are emitted:
 Use cases:
 * Resetting LFO controllers
 * Vibrato
-* Custom pitch bending
-* Portamento
+* Custom pitch bending (like portamento)
