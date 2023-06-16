@@ -1,8 +1,8 @@
-Nothing here yet... Just dust and echos...
-
 Check out [[core]]
 
-todo: look at how LMMS, Hydrogen drum machine & Polyhhone editor does it.
+TODO: include info from https://hackmd.io/@rdrpenguin/Sk8cOsqCs#RMMS-Song-Engine
+
+TODO: look at how LMMS, Hydrogen drum machine & Polyhhone editor does it.
 
 ---
 todo: I forgot where I found this equation.
@@ -25,6 +25,12 @@ For optimal performance, it's important to set the buffer size as small as it ca
 ...what are "xruns"?
 
 ( under | over )run, it's when the program fails process the required frames in time. xruns usually come out as audible clicks, pops, crackly audio, or repeating sounds. In most cases, they can be mitigated by increasing the buffer size.
+
+# Name Ideas
+Give it a cool name
+* Apollo
+* Helios
+* Tritium (Hydrogen was taken)
 
 # Components
 
@@ -109,8 +115,4 @@ struct Node {
 }
 ```
 
-
-
 # Architecture
-
-#
