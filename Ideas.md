@@ -15,4 +15,4 @@ When a note is pressed, three signals are emitted:
 Use cases:
 * Resetting LFO controllers
 * Vibrato
-* Automatic Pitch bending
+* Automatic pitch bending
