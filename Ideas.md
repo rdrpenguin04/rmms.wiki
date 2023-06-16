@@ -13,6 +13,6 @@ When a note is pressed, three signals are emitted:
 "On Note Hold" can be adjusted, e.g. it will only be emitted after 250 millisecs
 
 Use cases:
-* Re-triggering LFO controllers
+* Resetting LFO controllers
 * Vibrato
 * Automatic Pitch bending
