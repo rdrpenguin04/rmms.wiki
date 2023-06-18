@@ -1,6 +1,5 @@
-Welcome to the rmms wiki!
+Welcome to the RMMS wiki!
 
-This page is currently under construction
+This wiki acts as a central spot to host our ideas.
 
-# Contents
-* [[Core]]
+Check the side panel.
