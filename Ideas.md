@@ -16,3 +16,8 @@ Use cases:
 * Resetting LFO controllers
 * Vibrato
 * Custom pitch bending (like portamento)
+
+# Importing Samples from Tracker Modules
+An interesting idea is that RMMS' sampler plugin (probably AudioFileProcessor 2) can treat trackers as sample packs.
+
+I (B0ney) currently maintain a library called [xmodits-lib](https://github.com/B0ney/xmodits-lib) which can help achieve this.
