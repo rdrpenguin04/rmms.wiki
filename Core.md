@@ -5,22 +5,7 @@ Before the engine is created, it needs a foundation to stand on. This includes b
 
 ## Units
 * **Sample**: Usually stored as a ``f32`` and must lie between ``1.0`` and ``-1.0``. All values beyond this range must be "clamped". 
-* **Frame**: A group of ``N`` samples, where ``N`` is the number of channels. For example, for stereo audio (2 channels), a frame would look like this: ``(f32, f32)`` or this ``[f32, f32]``. 
-
-In Rust, we could define a sample frame as a tuple rather than an array:
-```rust
-type Frame = (f32, f32);
-```
-A tuple is much nicer as this makes destructuring more ergonomic:
-```rust
-let frame = (0.3, 0.2);
-let (left, right) = frame;
-```
-And it also makes out of bounds errors impossible as a tuple can only have its values accessed with methods:
-```rust
-let left = frame.0;
-```
-However by using tuples, we are under the assumption that we're doing audio work on no more than 2 channels.
+* **Frame**: A group of ``N`` samples, where ``N`` is the number of channels. For example, for stereo audio (2 channels), a frame would look like this ``[f32; 2]``. 
 
 **Question**: Do we ever need to worry about the audio engine handling more than 2 channels? We can of course separate the internal processing frames from the output frames.
 
@@ -51,6 +36,8 @@ A note has:
 
 ### Pattern
 List of notes. Could be a hashset.
+
+### Instrument
 
 ### Sample Buffer
 A sample buffer can be a ``Vec<Vec<f32>>`` (A vector containing a vector of 32 bit floats). Where the inner-most ``Vec`` represents a channel.
